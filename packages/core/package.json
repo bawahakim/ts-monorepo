@@ -1,0 +1,49 @@
+{
+  "name": "@repo/core",
+  "description": "Code to share between backend apps/services",
+  "version": "0.0.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "check-biome": "biome check",
+    "check-circular": "madge --circular --extensions ts ./src --ts-config ./tsconfig.json",
+    "test": "vitest",
+    "build": "tsdown",
+    "clean": "del-cli dist",
+    "coverage": "vitest run --coverage "
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@repo/common": "workspace:*",
+    "@sindresorhus/is": "^7.0.1",
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.0",
+    "get-or-throw": "^2.1.0"
+  },
+  "devDependencies": {
+    "@codecompose/typescript-config": "^2.2.0",
+    "@types/node": "^24.3.0",
+    "del-cli": "^6.0.0",
+    "madge": "^8.0.0",
+    "tsdown": "^0.14.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.0.4"
+  },
+  "exports": {
+    "./db-refs": {
+      "types": "./dist/db-refs.d.ts",
+      "default": "./dist/db-refs.js"
+    },
+    "./firebase": {
+      "types": "./dist/firebase.d.ts",
+      "default": "./dist/firebase.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    }
+  }
+}

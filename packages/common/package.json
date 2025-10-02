@@ -1,0 +1,37 @@
+{
+  "name": "@repo/common",
+  "description": "Common code for both backend and frontend",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "check-biome": "biome check",
+    "check-circular": "madge --circular --extensions ts ./src --ts-config ./tsconfig.json",
+    "test": "vitest",
+    "build": "tsdown",
+    "clean": "del-cli dist",
+    "coverage": "vitest run --coverage"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "firebase": "^12.1.0",
+    "remeda": "^2.20.0"
+  },
+  "devDependencies": {
+    "@codecompose/typescript-config": "^2.2.0",
+    "del-cli": "^6.0.0",
+    "madge": "^8.0.0",
+    "tsdown": "^0.14.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.0.4"
+  }
+}
